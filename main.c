@@ -1,13 +1,26 @@
 #include <stdio.h>
+#include <string.h>
+#include <windows.h>
+
 #include "deque.h"
 #include "sort.h"
 #include "file.h"
-#include <windows.h>
+#include "timer.h"
 
-int main(void) {
+
+int main(int argc, char *argv[]) {
 
     SetConsoleOutputCP(1251);
     SetConsoleCP(1251);
+
+    if (argc == 3 && strcmp(argv[1], "--file") == 0) {
+
+        if (!read_result(argv[2])) {
+            printf("не удалось открыть файл.\n");
+        }
+
+        return 0;
+    }
 
     int choice;
     int count;
@@ -38,6 +51,7 @@ int main(void) {
 
             for (int i = 0; i < count; i++) {
                 scanf("%lf", &value);
+
                 deque_push_back(&original, value);
                 deque_push_back(&bubble, value);
                 deque_push_back(&heap, value);
@@ -45,10 +59,13 @@ int main(void) {
 
             save_original(&original, "result.txt");
 
-            bubble_sort(&bubble);
-            heap_sort(&heap);
+            double bubble_time = sort_time(&bubble, bubble_sort);
+            double heap_time = sort_time(&heap, heap_sort);
 
             save_sorted(&bubble, "result.txt");
+
+            printf("\nвремя пузырьковой сортировки: %f секунд\n", bubble_time);
+            printf("время пирамидальной сортировки: %f секунд\n", heap_time);
 
             printf("\nисходный ряд:\n");
             deque_print(&original);
@@ -65,7 +82,6 @@ int main(void) {
         }
 
         else if (choice == 2) {
-
             printf("\nсохраненные результаты:\n");
 
             if (!read_result("result.txt")) {
