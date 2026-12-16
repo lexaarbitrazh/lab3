@@ -6,6 +6,7 @@
 #include "sort.h"
 #include "file.h"
 #include "timer.h"
+#include "tests.h"
 
 
 int main(int argc, char *argv[]) {
@@ -13,6 +14,7 @@ int main(int argc, char *argv[]) {
     SetConsoleOutputCP(1251);
     SetConsoleCP(1251);
 
+    // вывод файла через аргументы командной строки
     if (argc == 3 && strcmp(argv[1], "--file") == 0) {
 
         if (!read_result(argv[2])) {
@@ -37,10 +39,12 @@ int main(int argc, char *argv[]) {
     do {
         printf("\n1. ввести новую последовательность\n");
         printf("2. прочитать сохраненные результаты\n");
-        printf("3. выход\n");
+        printf("3. запустить тесты и замерить время\n");
+        printf("4. выход\n");
         printf("ваш выбор: ");
 
         scanf("%d", &choice);
+
 
         if (choice == 1) {
 
@@ -81,7 +85,9 @@ int main(int argc, char *argv[]) {
             deque_free(&heap);
         }
 
+
         else if (choice == 2) {
+
             printf("\nсохраненные результаты:\n");
 
             if (!read_result("result.txt")) {
@@ -89,11 +95,20 @@ int main(int argc, char *argv[]) {
             }
         }
 
-        else if (choice != 3) {
+
+        else if (choice == 3) {
+
+            tests_time();
+        }
+
+
+        else if (choice != 4) {
+
             printf("неверный пункт меню.\n");
         }
 
-    } while (choice != 3);
+    } while (choice != 4);
+
 
     return 0;
 }

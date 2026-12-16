@@ -71,3 +71,35 @@ int read_result(char *filename) {
 
     return 1;
 }
+
+
+int load_test(Deque *deque, char *filename) {
+
+    FILE *file = fopen(filename, "r");
+
+    if (file == NULL) {
+        return 0;
+    }
+
+    int count;
+    double value;
+
+    if (fscanf(file, "%d", &count) != 1) {
+        fclose(file);
+        return 0;
+    }
+
+    for (int i = 0; i < count; i++) {
+
+        if (fscanf(file, "%lf", &value) != 1) {
+            fclose(file);
+            return 0;
+        }
+
+        deque_push_back(deque, value);
+    }
+
+    fclose(file);
+
+    return 1;
+}

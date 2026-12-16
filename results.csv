@@ -1,0 +1,11 @@
+type;n;bubble_ms;heap_ms
+int;10;0;0
+int;100;0;4
+int;500;8;123
+int;1000;31;576
+int;2000;129;2690
+float;10;0;0
+float;100;1;4
+float;500;7;135
+float;1000;31;614
+float;2000;130;2693

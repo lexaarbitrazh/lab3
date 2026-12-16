@@ -11,7 +11,7 @@ void deque_init(Deque *deque) {
 
 
 void deque_push_front(Deque *deque, double value) {
-    Node *node = malloc(sizeof(Node));
+    Node *node = (Node *)malloc(sizeof(Node)); // 14 12 лкция заппреетили воид указатель
 
     if (node == NULL) {
         return;
@@ -34,7 +34,7 @@ void deque_push_front(Deque *deque, double value) {
 
 
 void deque_push_back(Deque *deque, double value) {
-    Node *node = malloc(sizeof(Node));
+    Node *node = (Node *)malloc(sizeof(Node));   
 
     if (node == NULL) {
         return;

@@ -6,14 +6,20 @@ void bubble_sort(Deque *deque) {
     int n = deque_count(deque);
 
     for (int i = 0; i < n - 1; i++) {
-        for (int j = 0; j < n - i - 1; j++) {
+        double left = deque_pop_front(deque);
 
-            if (deque_get_data(deque, j) >
-                deque_get_data(deque, j + 1)) {
+        for (int j = 1; j < n; j++) {
+            double right = deque_pop_front(deque);
 
-                deque_swap(deque, j, j + 1);
+            if (left > right) {
+                deque_push_back(deque, right);
+            } else {
+                deque_push_back(deque, left);
+                left = right;
             }
         }
+
+        deque_push_back(deque, left);
     }
 }
 
