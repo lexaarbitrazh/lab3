@@ -6,23 +6,29 @@
 
 
 int save_original(Deque *deque, char *filename) {
-
     FILE *file = fopen(filename, "w");
 
     if (file == NULL) {
         return 0;
     }
 
-    int n = deque_count(deque);
+    Deque buffer;
+    deque_init(&buffer);
 
     fprintf(file, "исходный ряд:\n");
 
-    for (int i = 0; i < n; i++) {
-        fprintf(file, "%g ", deque_get_data(deque, i));
+    while (!deque_empty(deque)) {
+        double value = deque_pop_front(deque);
+        fprintf(file, "%g ", value);
+        deque_push_back(&buffer, value);
+    }
+
+    while (!deque_empty(&buffer)) {
+        double value = deque_pop_front(&buffer);
+        deque_push_back(deque, value);
     }
 
     fprintf(file, "\n\n");
-
     fclose(file);
 
     return 1;
@@ -30,47 +36,34 @@ int save_original(Deque *deque, char *filename) {
 
 
 int save_sorted(Deque *deque, char *filename) {
-
     FILE *file = fopen(filename, "a");
 
     if (file == NULL) {
         return 0;
     }
 
-    int n = deque_count(deque);
+    Deque buffer;
+    deque_init(&buffer);
 
     fprintf(file, "отсортированный ряд:\n");
 
-    for (int i = 0; i < n; i++) {
-        fprintf(file, "%g ", deque_get_data(deque, i));
+    while (!deque_empty(deque)) {
+        double value = deque_pop_front(deque);
+        fprintf(file, "%g ", value);
+        deque_push_back(&buffer, value);
+    }
+
+    while (!deque_empty(&buffer)) {
+        double value = deque_pop_front(&buffer);
+        deque_push_back(deque, value);
     }
 
     fprintf(file, "\n");
-
     fclose(file);
 
     return 1;
 }
 
-
-int read_result(char *filename) {
-
-    FILE *file = fopen(filename, "r");
-
-    if (file == NULL) {
-        return 0;
-    }
-
-    char line[LINE_SIZE];
-
-    while (fgets(line, LINE_SIZE, file) != NULL) {
-        printf("%s", line);
-    }
-
-    fclose(file);
-
-    return 1;
-}
 
 
 int load_test(Deque *deque, char *filename) {

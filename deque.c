@@ -1,12 +1,16 @@
 
 #include "deque.h"
 #include <stdlib.h>
-#include <stdio.h>
 
 
 void deque_init(Deque *deque) {
     deque->first = NULL;
     deque->last = NULL;
+}
+
+
+int deque_empty(Deque *deque) {
+    return deque->first == NULL;
 }
 
 
@@ -91,85 +95,6 @@ double deque_pop_back(Deque *deque) {
     free(temp);
 
     return value;
-}
-
-
-double deque_get_data(Deque *deque, int index) {
-    Node *current = deque->first;
-
-    for (int i = 0; i < index; i++) {
-        current = current->next;
-    }
-
-    return current->data;
-}
-
-
-void deque_swap(Deque *deque, int i, int j) {
-    int n = deque_count(deque);
-
-    double value_i;
-    double value_j;
-
-    for (int k = 0; k < n; k++) {
-        double value = deque_pop_front(deque);
-
-        if (k == i) {
-            value_i = value;
-        }
-
-        if (k == j) {
-            value_j = value;
-        }
-
-        deque_push_back(deque, value);
-    }
-
-    for (int k = 0; k < n; k++) {
-        double value = deque_pop_front(deque);
-
-        if (k == i) {
-            value = value_j;
-        }
-        else if (k == j) {
-            value = value_i;
-        }
-
-        deque_push_back(deque, value);
-    }
-}
-
-
-void deque_print(Deque *deque) {
-    Node *current = deque->first;
-
-    while (current != NULL) {
-        printf("%g\n", current->data);
-        current = current->next;
-    }
-}
-
-
-void deque_print_reverse(Deque *deque) {
-    Node *current = deque->last;
-
-    while (current != NULL) {
-        printf("%g\n", current->data);
-        current = current->prev;
-    }
-}
-
-
-int deque_count(Deque *deque) {
-    int count = 0;
-    Node *current = deque->first;
-
-    while (current != NULL) {
-        count++;
-        current = current->next;
-    }
-
-    return count;
 }
 
 

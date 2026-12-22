@@ -1,78 +1,139 @@
-
 #include "sort.h"
 
 
 void bubble_sort(Deque *deque) {
-    int n = deque_count(deque);
+    Deque pass;
+    Deque sorted;
 
-    for (int i = 0; i < n - 1; i++) {
-        double left = deque_pop_front(deque);
+    deque_init(&pass);
+    deque_init(&sorted);
 
-        for (int j = 1; j < n; j++) {
-            double right = deque_pop_front(deque);
+    while (!deque_empty(deque)) {
+        double largest = deque_pop_front(deque);
 
-            if (left > right) {
-                deque_push_back(deque, right);
+        while (!deque_empty(deque)) {
+            double next = deque_pop_front(deque);
+
+            if (largest > next) {
+                deque_push_back(&pass, next);
             } else {
-                deque_push_back(deque, left);
-                left = right;
+                deque_push_back(&pass, largest);
+                largest = next;
             }
         }
 
-        deque_push_back(deque, left);
+        deque_push_front(&sorted, largest);
+
+        while (!deque_empty(&pass)) {
+            double value = deque_pop_front(&pass);
+            deque_push_back(deque, value);
+        }
+    }
+
+    while (!deque_empty(&sorted)) {
+        double value = deque_pop_front(&sorted);
+        deque_push_back(deque, value);
+    }
+}
+void split_heap_branches(Deque *heap, Deque *left, Deque *right, Deque *order) {
+    Deque pending;
+    deque_init(&pending);
+    deque_push_back(&pending, 0.0);
+    deque_push_back(&pending, 1.0);
+
+    while (!deque_empty(heap)) {
+        double side = deque_pop_front(&pending);
+        Deque *branch = side == 0.0 ? left : right;
+        deque_push_back(branch, deque_pop_front(heap));
+        deque_push_back(order, side);
+        deque_push_back(&pending, side);
+        deque_push_back(&pending, side);
+    }
+    while (!deque_empty(&pending)) {
+        deque_pop_front(&pending);
     }
 }
 
 
-void heap_rebuild(Deque *deque, int start_index, int last_index) {
-    int current_index = start_index;
+void restore_heap(Deque *heap, int build) {
+    if (deque_empty(heap)) {
+        return;
+    }
 
-    while (2 * current_index + 1 <= last_index) {
+    double root = deque_pop_front(heap);
+    if (deque_empty(heap)) {
+        deque_push_front(heap, root);
+        return;
+    }
 
-        int child_left_index = 2 * current_index + 1;
-        int child_right_index = 2 * current_index + 2;
+    Deque left;
+    Deque right;
+    Deque order;
+    deque_init(&left);
+    deque_init(&right);
+    deque_init(&order);
+    split_heap_branches(heap, &left, &right, &order);
 
-        int child_index = child_left_index;
+    if (build) {
+        restore_heap(&left, 1);
+        restore_heap(&right, 1);
+    }
 
-        if (child_right_index <= last_index &&
-            deque_get_data(deque, child_left_index) <
-            deque_get_data(deque, child_right_index)) {
-
-            child_index = child_right_index;
+    Deque *branch = &left;
+    double child = deque_pop_front(&left);
+    if (!deque_empty(&right)) {
+        double other = deque_pop_front(&right);
+        if (other > child || (other != other && child == child)) {
+            deque_push_front(&left, child);
+            branch = &right;
+            child = other;
+        } else {
+            deque_push_front(&right, other);
         }
+    }
 
-        if (deque_get_data(deque, current_index) >=
-            deque_get_data(deque, child_index)) {
+    if (child > root || (child != child && root == root)) {
+        deque_push_front(branch, root);
+        root = child;
+        restore_heap(branch, 0);
+    } else {
+        deque_push_front(branch, child);
+    }
 
-            break;
-        }
-
-        deque_swap(deque, current_index, child_index);
-
-        current_index = child_index;
+    deque_push_back(heap, root);
+    while (!deque_empty(&order)) {
+        double side = deque_pop_front(&order);
+        Deque *source = side == 0.0 ? &left : &right;
+        deque_push_back(heap, deque_pop_front(source));
     }
 }
 
 
-void heap_build(Deque *deque, int size) {
-    for (int start_index = size / 2 - 1;
-         start_index >= 0;
-         start_index--) {
+void heap_rebuild(Deque *deque) {
+    restore_heap(deque, 0);
+}
 
-        heap_rebuild(deque, start_index, size - 1);
-    }
+
+void heap_build(Deque *deque) {
+    restore_heap(deque, 1);
 }
 
 
 void heap_sort(Deque *deque) {
-    int size = deque_count(deque);
+    Deque sorted;
+    deque_init(&sorted);
+    heap_build(deque);
 
-    heap_build(deque, size);
+    while (!deque_empty(deque)) {
+        deque_push_front(&sorted, deque_pop_front(deque));
+        if (!deque_empty(deque)) {
+            double last = deque_pop_back(deque);
+            deque_push_front(deque, last);
+            heap_rebuild(deque);
+        }
+    }
 
-    for (int i = size - 1; i > 0; i--) {
-
-        deque_swap(deque, 0, i);
-
-        heap_rebuild(deque, 0, i - 1);
+    while (!deque_empty(&sorted)) {
+        deque_push_back(deque, deque_pop_front(&sorted));
     }
 }
