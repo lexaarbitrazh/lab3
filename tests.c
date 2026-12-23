@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <windows.h>
 
 #include "tests.h"
 #include "deque.h"
@@ -8,25 +7,32 @@
 #include "timer.h"
 
 void tests_time(void) {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
+
     char *tests[] = {
-        "tests_int/test_int_10.txt",
-        "tests_int/test_int_100.txt",
-        "tests_int/test_int_500.txt",
         "tests_int/test_int_1000.txt",
         "tests_int/test_int_2000.txt",
+        "tests_int/test_int_3000.txt",
+        "tests_int/test_int_4000.txt",
         "tests_int/test_int_5000.txt",
+        "tests_int/test_int_6000.txt",
+        "tests_int/test_int_7000.txt",
+        "tests_int/test_int_8000.txt",
+        "tests_int/test_int_9000.txt",
         "tests_int/test_int_10000.txt",
 
-        "tests_float/test_float_10.txt",
-        "tests_float/test_float_100.txt",
-        "tests_float/test_float_500.txt",
         "tests_float/test_float_1000.txt",
         "tests_float/test_float_2000.txt",
+        "tests_float/test_float_3000.txt",
+        "tests_float/test_float_4000.txt",
         "tests_float/test_float_5000.txt",
+        "tests_float/test_float_6000.txt",
+        "tests_float/test_float_7000.txt",
+        "tests_float/test_float_8000.txt",
+        "tests_float/test_float_9000.txt",
         "tests_float/test_float_10000.txt"
     };
+
+    int sizes[] = {1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000};
 
     int test_count = sizeof(tests) / sizeof(tests[0]);
 
@@ -36,7 +42,7 @@ void tests_time(void) {
         return;
     }
 
-    fprintf(results, "type;bubble_ms;heap_ms\n");
+    fprintf(results, "type;n;bubble_ms;heap_ms\n");
 
     for (int i = 0; i < test_count; i++) {
         Deque bubble;
@@ -59,15 +65,18 @@ void tests_time(void) {
         //printf("пузырьковая: %.9f секунд\n", bubble_time);
         //printf("пирамидальная: %.9f секунд\n", heap_time);
 
-        if (i < 7) {
-            fprintf(results, "int;%d;%d\n",
+        if (i < 10) {
+            fprintf(results, "int;%d;%d;%d\n",
+                    sizes[i],
                     (int)(bubble_time * 1000.0 + 0.5),
                     (int)(heap_time * 1000.0 + 0.5));
         } else {
-            fprintf(results, "float;%d;%d\n",
+            fprintf(results, "float;%d;%d;%d\n",
+                    sizes[i - 10],
                     (int)(bubble_time * 1000.0 + 0.5),
                     (int)(heap_time * 1000.0 + 0.5));
         }
+
         deque_free(&bubble);
         deque_free(&heap);
     }
