@@ -2,6 +2,7 @@
 переписать для замеров других убрать 10 идти от 10о или больше точек например
 оработчик в файле
 cd C:\Users\Kuril\lab3
+git status
 git add .
 git commit -m ""
 git push
