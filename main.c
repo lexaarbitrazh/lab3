@@ -10,6 +10,7 @@
 #include "timer.h"
 #include "tests.h"
 #define MAX_LEN 1024
+#define SPLIT_STRING 250
 
 int read_numbers(Deque *original, Deque *bubble, Deque *heap) {
     char line[MAX_LEN];
@@ -28,16 +29,16 @@ int read_numbers(Deque *original, Deque *bubble, Deque *heap) {
             }
 
             printf("строка слишком длинная попробуйте ещё раз\n");
-            continue;
+            continue; //к вайл 1
         }
 
-        char *cursor = line;
-        int digits_counter = 0;
-        int correct_str_flag = 1;
+        char *cursor = line; //указатель на текущую позицию
+        int digits_counter = 0; //колво найденных чисел
+        int correct_str_flag = 1; // 1 - хорошая строка 2 - плохая
 
         while (*cursor != '\0') {
-            while (isspace((unsigned char)*cursor)) {
-                cursor++;
+            while (isspace((unsigned char)*cursor)) { //такое приведение защищает
+                cursor++;                             // от некорректных значений при передаче символов
             }
 
             if (*cursor == '\0') {
@@ -45,10 +46,11 @@ int read_numbers(Deque *original, Deque *bubble, Deque *heap) {
             }
 
             char *end;
-            strtod(cursor, &end);
-
-            if (end == cursor ||
-                (*end != '\0' && !isspace((unsigned char)*end))) {
+            strtod(cursor, &end); //стр ту дабл указатель на указатель что 
+                                // чтоб вернуть и число и адрес конца
+                                
+            if (end == cursor || //если енд равен курсор то strtod не смог преобразовать ни одного символа в число
+                (*end != '\0' && !isspace((unsigned char)*end))) { //проверяем что после числа идёт либо пробел либо конец строки
                 correct_str_flag = 0;
                 break;
             }
@@ -91,21 +93,47 @@ int read_numbers(Deque *original, Deque *bubble, Deque *heap) {
 int main(int argc, char *argv[]) {
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
+
+    if (argc == 2 && strcmp(argv[1], "--help") == 0) {
+        printf("Доступные флаги:\n");
+        printf("  --help             показать справку\n");
+        printf("  --file <filename>  вывести результаты из файла\n");
+        return 0;
+    }
     
-    if (argc == 3 && strcmp(argv[1], "--file") == 0) {
+    if (argc > 1) {
+
+        if (argc != 3 || strcmp(argv[1], "--file") != 0) {
+            printf("неверные аргументы командной строки\n");
+            return 1;
+        }
+
+        char *filename = argv[2];
+        char *name = strrchr(filename, '\\'); //последний слеш
+
+        if (name != NULL) {
+            filename = name + 1;
+        }
+
+        if (strcmp(filename, "result.txt") != 0) {
+            printf("неверный файл. должен быть result.txt\n");
+            return 1;
+        }
+
         FILE *file = fopen(argv[2], "r");
 
         if (file == NULL) {
-            printf("не удалось открыть файл\n");
-        } else {
-            char line[250];
-
-            while (fgets(line, sizeof(line), file) != NULL) {
-                printf("%s", line);
-            }
-
-            fclose(file);
+            printf("не удалось открыть result.txt\n");
+            return 1;
         }
+
+        char line[SPLIT_STRING];
+
+        while (fgets(line, sizeof(line), file) != NULL) {
+            printf("%s", line);
+        }
+
+        fclose(file);
 
         return 0;
     }
@@ -214,7 +242,7 @@ int main(int argc, char *argv[]) {
             if (file == NULL) {
                 printf("не удалось открыть файл\n");
             } else {
-                char line[250];
+                char line[SPLIT_STRING];
 
                 while (fgets(line, sizeof(line), file) != NULL) {
                     printf("%s", line);

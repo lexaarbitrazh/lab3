@@ -2,10 +2,10 @@
 
 
 void bubble_sort(Deque *deque) {
-    Deque pass;
-    Deque sorted;
+    Deque pass;  // тут остатки дека кроме максимального 
+    Deque sorted;  // максимальные
 
-    deque_init(&pass);
+    deque_init(&pass); 
     deque_init(&sorted);
 
     while (!deque_empty(deque)) {

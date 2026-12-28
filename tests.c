@@ -51,8 +51,8 @@ void tests_time(void) {
         deque_init(&bubble);
         deque_init(&heap);
 
-        if (!load_test(&bubble, tests[i]) ||
-            !load_test(&heap, tests[i])) {
+        if (!load_test_to_deque(&bubble, tests[i]) ||
+            !load_test_to_deque(&heap, tests[i])) {
             deque_free(&bubble);
             deque_free(&heap);
             continue;
@@ -68,7 +68,7 @@ void tests_time(void) {
         if (i < 10) {
             fprintf(results, "int;%d;%d;%d\n",
                     sizes[i],
-                    (int)(bubble_time * 1000.0 + 0.5),
+                    (int)(bubble_time * 1000.0 + 0.5), //окугление до большего
                     (int)(heap_time * 1000.0 + 0.5));
         } else {
             fprintf(results, "float;%d;%d;%d\n",
