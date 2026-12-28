@@ -18,13 +18,13 @@ int save_original(Deque *deque, char *filename) {
     fprintf(file, "исходный ряд:\n");
 
     while (!deque_empty(deque)) {
-        double value = deque_pop_front(deque);
-        fprintf(file, "%g ", value);
+        float value = deque_pop_front(deque);
+        fprintf(file, "%f ", value);
         deque_push_back(&buffer, value);
     }
 
     while (!deque_empty(&buffer)) {
-        double value = deque_pop_front(&buffer);
+        float value = deque_pop_front(&buffer);
         deque_push_back(deque, value);
     }
 
@@ -48,13 +48,13 @@ int save_sorted(Deque *deque, char *filename) {
     fprintf(file, "отсортированный ряд:\n");
 
     while (!deque_empty(deque)) {
-        double value = deque_pop_front(deque);
-        fprintf(file, "%g ", value);
+        float value = deque_pop_front(deque);
+        fprintf(file, "%f ", value);
         deque_push_back(&buffer, value);
     }
 
     while (!deque_empty(&buffer)) {
-        double value = deque_pop_front(&buffer);
+        float value = deque_pop_front(&buffer);
         deque_push_back(deque, value);
     }
 
@@ -75,7 +75,7 @@ int load_test_to_deque(Deque *deque, char *filename) {
     }
 
     int count;
-    double value;
+    float value;
 
     if (fscanf(file, "%d", &count) != 1) {
         fclose(file);
@@ -84,7 +84,7 @@ int load_test_to_deque(Deque *deque, char *filename) {
 
     for (int i = 0; i < count; i++) {
 
-        if (fscanf(file, "%lf", &value) != 1) {
+        if (fscanf(file, "%f", &value) != 1) {
             fclose(file);
             return 0;
         }

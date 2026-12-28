@@ -6,6 +6,22 @@
 #include "file.h"
 #include "timer.h"
 
+#define SIZE_1 1000
+#define SIZE_2 2000
+#define SIZE_3 3000
+#define SIZE_4 4000
+#define SIZE_5 5000
+#define SIZE_6 6000
+#define SIZE_7 7000
+#define SIZE_8 8000
+#define SIZE_9 9000
+#define SIZE_10 10000
+
+#define SEC_TO_MS 1000.0
+#define ROUND_UP 0.5
+#define NUMBER_OF_TESTS_OF_NUMERIC_TYPE 10
+
+
 void tests_time(void) {
 
     char *tests[] = {
@@ -32,7 +48,10 @@ void tests_time(void) {
         "tests_float/test_float_10000.txt"
     };
 
-    int sizes[] = {1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000};
+    int sizes[] = {
+        SIZE_1, SIZE_2, SIZE_3, SIZE_4, SIZE_5,
+        SIZE_6, SIZE_7, SIZE_8, SIZE_9, SIZE_10
+    };
 
     int test_count = sizeof(tests) / sizeof(tests[0]);
 
@@ -65,16 +84,16 @@ void tests_time(void) {
         //printf("пузырьковая: %.9f секунд\n", bubble_time);
         //printf("пирамидальная: %.9f секунд\n", heap_time);
 
-        if (i < 10) {
+        if (i < NUMBER_OF_TESTS_OF_NUMERIC_TYPE) {
             fprintf(results, "int;%d;%d;%d\n",
                     sizes[i],
-                    (int)(bubble_time * 1000.0 + 0.5), //окугление до большего
-                    (int)(heap_time * 1000.0 + 0.5));
+                    (int)(bubble_time * SEC_TO_MS + ROUND_UP), //окугление до большего
+                    (int)(heap_time * SEC_TO_MS + ROUND_UP));
         } else {
             fprintf(results, "float;%d;%d;%d\n",
-                    sizes[i - 10],
-                    (int)(bubble_time * 1000.0 + 0.5),
-                    (int)(heap_time * 1000.0 + 0.5));
+                    sizes[i - NUMBER_OF_TESTS_OF_NUMERIC_TYPE],
+                    (int)(bubble_time * SEC_TO_MS + ROUND_UP),
+                    (int)(heap_time * SEC_TO_MS + ROUND_UP));
         }
 
         deque_free(&bubble);

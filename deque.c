@@ -1,4 +1,3 @@
-
 #include "deque.h"
 #include <stdlib.h>
 
@@ -14,12 +13,8 @@ int deque_empty(Deque *deque) {
 }
 
 
-void deque_push_front(Deque *deque, double value) {
+void deque_push_front(Deque *deque, float value) {
     Node *node = (Node *)malloc(sizeof(Node)); // 14 12 лкция заппреетили воид указатель
-
-    if (node == NULL) {
-        return;
-    }
 
     node->data = value;
     node->next = NULL;
@@ -37,12 +32,8 @@ void deque_push_front(Deque *deque, double value) {
 }
 
 
-void deque_push_back(Deque *deque, double value) {
+void deque_push_back(Deque *deque, float value) {
     Node *node = (Node *)malloc(sizeof(Node));   
-
-    if (node == NULL) {
-        return;
-    }
 
     node->data = value;
     node->next = NULL;
@@ -60,9 +51,9 @@ void deque_push_back(Deque *deque, double value) {
 }
 
 
-double deque_pop_front(Deque *deque) {
+float deque_pop_front(Deque *deque) {
     Node *temp = deque->first;
-    double value = temp->data;
+    float value = temp->data;
 
     deque->first = deque->first->next;
 
@@ -79,9 +70,9 @@ double deque_pop_front(Deque *deque) {
 }
 
 
-double deque_pop_back(Deque *deque) {
+float deque_pop_back(Deque *deque) {
     Node *temp = deque->last;
-    double value = temp->data;
+    float value = temp->data;
 
     deque->last = deque->last->prev;
 

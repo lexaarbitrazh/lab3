@@ -3,14 +3,16 @@
 #include <windows.h>
 #include <ctype.h>
 #include <stdlib.h>
+#include <errno.h>
+#include <math.h>
 
 #include "deque.h"
 #include "sort.h"
 #include "file.h"
 #include "timer.h"
 #include "tests.h"
-#define MAX_LEN 1024
-#define SPLIT_STRING 250
+#define MAX_LEN 1001
+#define SPLIT_STRING 251
 
 int read_numbers(Deque *original, Deque *bubble, Deque *heap) {
     char line[MAX_LEN];
@@ -34,7 +36,7 @@ int read_numbers(Deque *original, Deque *bubble, Deque *heap) {
 
         char *cursor = line; //указатель на текущую позицию
         int digits_counter = 0; //колво найденных чисел
-        int correct_str_flag = 1; // 1 - хорошая строка 2 - плохая
+        int correct_str_flag = 1; // 1 - хорошая строка 0 - плохая
 
         while (*cursor != '\0') {
             while (isspace((unsigned char)*cursor)) { //такое приведение защищает
@@ -46,11 +48,16 @@ int read_numbers(Deque *original, Deque *bubble, Deque *heap) {
             }
 
             char *end;
-            strtod(cursor, &end); //стр ту дабл указатель на указатель что 
+
+            errno = 0;
+            float value = strtof(cursor, &end); //стр ту флот указатель на указатель что 
                                 // чтоб вернуть и число и адрес конца
                                 
-            if (end == cursor || //если енд равен курсор то strtod не смог преобразовать ни одного символа в число
+            if (end == cursor || //если енд равен курсор то strtof не смог преобразовать ни одного символа в число
+                errno == ERANGE ||  //проверяет выход за диапозон
+                !isfinite(value) ||
                 (*end != '\0' && !isspace((unsigned char)*end))) { //проверяем что после числа идёт либо пробел либо конец строки
+
                 correct_str_flag = 0;
                 break;
             }
@@ -76,7 +83,7 @@ int read_numbers(Deque *original, Deque *bubble, Deque *heap) {
             }
 
             char *end;
-            double value = strtod(cursor, &end);
+            float value = strtof(cursor, &end);
 
             deque_push_back(original, value);
             deque_push_back(bubble, value);
@@ -201,34 +208,34 @@ int main(int argc, char *argv[]) {
 
             printf("\nисходный ряд:\n");
             while (!deque_empty(&original)) {
-                double value = deque_pop_front(&original);
-                printf("%g\n", value);
+                float value = deque_pop_front(&original);
+                printf("%f\n", value);
                 deque_push_back(&print_buffer, value);
             }
             while (!deque_empty(&print_buffer)) {
-                double value = deque_pop_front(&print_buffer);
+                float value = deque_pop_front(&print_buffer);
                 deque_push_back(&original, value);
             }
 
             printf("\nпосле сортировки пузырьком:\n");
             while (!deque_empty(&bubble)) {
-                double value = deque_pop_front(&bubble);
-                printf("%g\n", value);
+                float value = deque_pop_front(&bubble);
+                printf("%f\n", value);
                 deque_push_back(&print_buffer, value);
             }
             while (!deque_empty(&print_buffer)) {
-                double value = deque_pop_front(&print_buffer);
+                float value = deque_pop_front(&print_buffer);
                 deque_push_back(&bubble, value);
             }
 
             printf("\nпосле пирамидальной сортировки:\n");
             while (!deque_empty(&heap)) {
-                double value = deque_pop_front(&heap);
-                printf("%g\n", value);
+                float value = deque_pop_front(&heap);
+                printf("%f\n", value);
                 deque_push_back(&print_buffer, value);
             }
             while (!deque_empty(&print_buffer)) {
-                double value = deque_pop_front(&print_buffer);
+                float value = deque_pop_front(&print_buffer);
                 deque_push_back(&heap, value);
             }
 

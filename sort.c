@@ -9,10 +9,10 @@ void bubble_sort(Deque *deque) {
     deque_init(&sorted);
 
     while (!deque_empty(deque)) {
-        double largest = deque_pop_front(deque);
+        float largest = deque_pop_front(deque);
 
         while (!deque_empty(deque)) {
-            double next = deque_pop_front(deque);
+            float next = deque_pop_front(deque);
 
             if (largest > next) {
                 deque_push_back(&pass, next);
@@ -25,13 +25,13 @@ void bubble_sort(Deque *deque) {
         deque_push_front(&sorted, largest);
 
         while (!deque_empty(&pass)) {
-            double value = deque_pop_front(&pass);
+            float value = deque_pop_front(&pass);
             deque_push_back(deque, value);
         }
     }
 
     while (!deque_empty(&sorted)) {
-        double value = deque_pop_front(&sorted);
+        float value = deque_pop_front(&sorted);
         deque_push_back(deque, value);
     }
 }
@@ -44,7 +44,7 @@ void split_heap_branches(Deque *heap, Deque *left, Deque *right, Deque *order) {
     deque_push_back(&pending, 1.0); // правой
 
     while (!deque_empty(heap)) {
-        double side = deque_pop_front(&pending);
+        float side = deque_pop_front(&pending);
         Deque *branch = side == 0.0 ? left : right;
         deque_push_back(branch, deque_pop_front(heap));
         deque_push_back(order, side);   //в ордер порядок 0 1 0 0 1 1 для обр сборки история распределения
@@ -65,7 +65,7 @@ void restore_heap(Deque *heap, int build) { //восст св-ва максим�
         return;
     }
 
-    double root = deque_pop_front(heap);
+    float root = deque_pop_front(heap);
     if (deque_empty(heap)) {
         deque_push_front(heap, root);
         return;
@@ -86,9 +86,9 @@ void restore_heap(Deque *heap, int build) { //восст св-ва максим�
     }
 
     Deque *branch = &left;                                          //если правый ребёнок больше мы
-    double child = deque_pop_front(&left);                          //возвращаем левого ребёнка обратно в left
+    float child = deque_pop_front(&left);                          //возвращаем левого ребёнка обратно в left
     if (!deque_empty(&right)) {                                     //переключаем бранч на райт
-        double other = deque_pop_front(&right);                     //записываем правого ребёнка в чайлд
+        float other = deque_pop_front(&right);                     //записываем правого ребёнка в чайлд
         if (other > child) {
             deque_push_front(&left, child);
             branch = &right;
@@ -109,7 +109,7 @@ void restore_heap(Deque *heap, int build) { //восст св-ва максим�
 
     deque_push_back(heap, root);
     while (!deque_empty(&order)) {
-        double side = deque_pop_front(&order);      //  восстановили хип с св-вом макс кучи
+        float side = deque_pop_front(&order);      //  восстановили хип с св-вом макс кучи
         Deque *source = side == 0.0 ? &left : &right;
         deque_push_back(heap, deque_pop_front(source));
     }
@@ -134,7 +134,7 @@ void heap_sort(Deque *deque) {
     while (!deque_empty(deque)) {
         deque_push_front(&sorted, deque_pop_front(deque));
         if (!deque_empty(deque)) {
-            double last = deque_pop_back(deque);
+            float last = deque_pop_back(deque);
             deque_push_front(deque, last);       //удаляем корень и ставим не его место последний элемент
             heap_rebuild(deque);                 // а сам корень в сортед
         }
